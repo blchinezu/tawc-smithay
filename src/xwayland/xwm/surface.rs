@@ -126,6 +126,8 @@ pub(crate) struct SharedSurfaceState {
     pub(super) wl_surface_id: Option<u32>,
     pub(super) wl_surface_serial: Option<u64>,
     pub(super) mapped_onto: Option<X11Window>,
+    /// Depth of the client window (from its geometry when it was created), 0 if unknown.
+    pub(super) depth: u8,
     pub(super) geometry: Rectangle<i32, Logical>,
     pub(super) override_redirect: bool,
 
@@ -350,6 +352,7 @@ impl X11Surface {
                 pending_geometry: None,
                 buffered_geometry: None,
                 mapped_onto: None,
+                depth: 0,
                 geometry,
                 override_redirect,
                 title: String::from(""),
@@ -379,6 +382,11 @@ impl X11Surface {
     /// Returns the id of the X11Wm responsible for this surface, if any
     pub fn xwm_id(&self) -> Option<XwmId> {
         self.xwm
+    }
+
+    /// Depth of the client window: 24 has no alpha channel, 32 does. 0 if unknown.
+    pub fn depth(&self) -> u8 {
+        self.state.lock().unwrap().depth
     }
 
     /// X11 protocol id of the underlying window

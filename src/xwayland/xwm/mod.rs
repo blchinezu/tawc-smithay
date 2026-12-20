@@ -1628,6 +1628,7 @@ where
                 geometry,
                 xwm.dnd.xdnd_active.clone(),
             );
+            surface.state.lock().unwrap().depth = geo.depth;
             surface.update_properties()?;
             xwm.windows.push(surface.clone());
 
