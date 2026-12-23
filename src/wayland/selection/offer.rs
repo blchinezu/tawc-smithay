@@ -194,6 +194,7 @@ where
         } else {
             match &self.source {
                 OfferReplySource::Client(source) => {
+                    handle.client_selection_requested(self.ty);
                     source.send(mime_type, fd);
                 }
                 OfferReplySource::Compositor(source) => {

@@ -62,6 +62,10 @@ pub trait SelectionHandler: Sized + SeatHandler {
     fn allow_data_control_read(&mut self, ty: SelectionTarget, client: &Client) -> bool {
         true
     }
+
+    /// A client is about to be asked for the selection it owns.
+    #[allow(unused_variables)]
+    fn client_selection_requested(&mut self, ty: SelectionTarget) {}
 }
 
 /// The target for the selection request.
