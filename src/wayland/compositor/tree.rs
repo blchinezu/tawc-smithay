@@ -310,8 +310,11 @@ impl PrivateSurfaceData {
         my_data
             .pending_transaction
             .insert_state(surface.clone(), current_txid);
-        my_data.current_txid.0 = my_data.current_txid.0.wrapping_add(1);
+        // If we are sync, the parent increments it when it takes our state. Until then further
+        // commits replace that state, and release the buffers it had: the client may need them
+        // to get as far as the parent's commit.
         if !is_sync {
+            my_data.current_txid.0 = my_data.current_txid.0.wrapping_add(1);
             let client = match surface.client() {
                 Some(client) => client,
                 None => return,
